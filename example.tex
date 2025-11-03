@@ -1,6 +1,11 @@
-% Copyright (C) 2014-2024 by Thomas Auzinger <thomas@auzinger.name>
+% Copyright (C) 2014-2025 by Thomas Auzinger <thomas@auzinger.name>
 
-\documentclass[draft,final]{vutinfth} % Remove option 'final' to obtain debug information.
+% Inside the square brackets (e.g., [draft,onside]), different options can be chosen:
+% 'draft': Obtain debug information on the build.
+% 'final': Remove all debug information in the final build.
+% 'onside': Create document for onsided printing (without empty pages added by LaTeX).
+% 'twoside': Create document for twosided printing, which adds empty pages to start chapters on odd pages.
+\documentclass[draft,twoside]{vutinfth}
 
 % Define convenience functions to use the author name and the thesis title in the PDF document properties.
 \newcommand{\authorname}{Forename Surname} % The author name without titles.
@@ -106,7 +111,7 @@
 
 \addtitlepage{naustrian} % German title page.
 \addtitlepage{english} % English title page.
-\addstatementpage
+\addstatementpage{naustrian}  % Select 'english' for the English statement text.
 
 \begin{danksagung*}
 \todo{Ihr Text hier.}
@@ -161,15 +166,15 @@
 \cleardoublepage % Start list of tables on the next empty right hand page.
 \listoftables % Starred version, i.e., \listoftables*, removes the toc entry.
 
-% Use an optional list of alogrithms.
+% Use an optional list of algorithms.
 \listofalgorithms
 \addcontentsline{toc}{chapter}{List of Algorithms}
 
 % Add an index.
-\printindex
+\printindex % Rerun build-thesis or build-all when removing the index through commenting.
 
 % Add a glossary.
-\printglossaries
+\printglossaries % Rerun build-thesis or build-all when removing it through commenting.
 
 % Add a bibliography.
 \bibliographystyle{alpha}
